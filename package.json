@@ -1,0 +1,15 @@
+{
+  "name": "bubbllabs.in",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node src/build.ts",
+    "check": "tsc --noEmit",
+    "preview": "python3 -m http.server 8000"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "esbuild": "^0.28.0",
+    "typescript": "^7.0.0"
+  }
+}

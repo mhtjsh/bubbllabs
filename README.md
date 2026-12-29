@@ -1,31 +1,39 @@
 # bubbllabs.in
 
-The website of Bubbl Labs. Plain HTML, CSS and JavaScript, with nothing to install or build. GitHub Pages serves it straight from the default branch.
+The website of Bubbl Labs. It is written in TypeScript and CSS, and built into plain files that GitHub Pages serves straight from this branch.
 
-## Files
+## Change something
 
-| File | What it is |
+Edit the files in `src`, never the `.html` files in the root, which are overwritten by each build.
+
+| File | What it holds |
 | --- | --- |
-| `index.html` | Home page |
-| `research.html`, `publications.html`, `team.html`, `contact.html` | The other pages |
-| `404.html` | Shown for a wrong address |
-| `assets/style.css` | All colours, type and layout |
-| `assets/demo.js`, `assets/demo-data.json` | The edit table on the research page and its recorded model outputs |
-| `assets/lattice.js` | The animated lattice on the home page |
-| `assets/page.js` | Light and dark switch, copy buttons and the contact form |
-| `CNAME` | Tells GitHub Pages to use bubbllabs.in. Do not delete it |
-
-The menu and footer are repeated in each page, so change them in all five.
-
-## Edit and publish
+| `src/pages.ts` | The words and markup of every page |
+| `src/style.css` | Colours, type, layout and most of the motion |
+| `src/hero.ts` | The logo on the home page that opens into the step code figure |
+| `src/site.ts` | Light and dark switch, headings, counters, copy buttons and contact form |
+| `src/edit.ts`, `src/recording.ts` | The edit table on the research page and its recorded model outputs |
+| `src/shapes.ts` | The logo's geometry and easing curves |
+| `src/build.ts` | Writes the finished pages |
 
 ```sh
-python3 -m http.server 8000      # preview at http://localhost:8000
-git add -A
-git commit -m "Say what changed"
-git push                         # live in a minute or two
+npm install          # once
+npm run check        # type check
+npm run build        # writes the pages and assets/site.js
+npm run preview      # look at it on http://localhost:8000
+git add -A && git commit -m "Say what changed" && git push
 ```
+
+The change is live a minute or two after the push. `node_modules` stays out of the repository.
+
+## Brand
+
+`brand/` has the logo as SVG and transparent PNG. The rules for using it are in `brand/README.md`.
+
+## Leave these alone
+
+`CNAME` tells GitHub Pages to use bubbllabs.in. Deleting it takes the site off the domain.
 
 ## Credits
 
-The edit table uses outputs recorded for [Plans, Not Positions](https://mhtjsh.github.io/plans-not-positions/). The fonts are Space Grotesk, Inter and JetBrains Mono; their licences are in `assets/font-licenses.txt`.
+The demos use outputs recorded for [Plans, Not Positions](https://mhtjsh.github.io/plans-not-positions/). The font is Metropolis; its licence is in `assets/font-licenses.txt`.
