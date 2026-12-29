@@ -55,8 +55,13 @@ export function hero(): void {
     const [lead, value] = split(v == null ? data.steps[i]! : data.edits[i]![v]!);
     texts[i]!.querySelector("span")!.textContent = lead;
     texts[i]!.querySelector("b")!.textContent = value;
-    for (const el of [codes[i]!, wipes[i]!, texts[i]!]) el.classList.toggle("new", v != null);
     presses[i]!.setAttribute("aria-label", `Change the code for step ${i + 1}. It now reads: ${lead} ${value}`);
+  };
+
+  // The step changed last keeps its full strength while the others step back.
+  const point = (i: number | null) => {
+    stage!.classList.toggle("edited", i != null);
+    [codes, wipes, texts].forEach((set) => set.forEach((el, k) => el.classList.toggle("new", k === i)));
   };
 
   async function unfold(): Promise<void> {
@@ -75,9 +80,9 @@ export function hero(): void {
 
   async function fold(): Promise<void> {
     busy = true;
+    point(null);
     await Promise.all(wipes.map((_, i) => tween(520, (t) => wipe(i, mix(END - REST, TEXT, swing(t)), END), 90 * i)));
     stage!.classList.remove("open");
-    codes.concat(wipes).forEach((c) => c.classList.remove("new"));
     await tween(1000, (t) => {
       const e = 1 - swing(t);
       shape(e);
@@ -86,10 +91,10 @@ export function hero(): void {
     busy = false;
   }
 
-  async function edit(i: number, value: number | null): Promise<void> {
+  async function edit(i: number, value: number): Promise<void> {
     if (busy || !data) return;
     busy = true;
-    if (value != null) codes[i]!.classList.add("new"), wipes[i]!.classList.add("new");
+    point(i);
     void tween(700, (t) => {
       bulge[i] = Math.sin(Math.PI * t) * 1.6;
       shape(open);
@@ -113,7 +118,7 @@ export function hero(): void {
   presses.forEach((b, i) => {
     b.addEventListener("click", () => {
       quietUntil = performance.now() + 14000;
-      if (data && stage.classList.contains("open")) void edit(i, another(i));
+      if (data && stage!.classList.contains("open")) void edit(i, another(i));
     });
     const lean = (to: number) => () => {
       if (busy || still()) return;
@@ -139,7 +144,7 @@ export function hero(): void {
 
   void (async () => {
     mark();
-    stage.classList.add("live");
+    stage!.classList.add("live");
     data = await load();
     [0, 1, 2].forEach(say);
     if (still()) {

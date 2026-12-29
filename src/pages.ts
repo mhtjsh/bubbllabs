@@ -28,7 +28,7 @@ const glyph = (page: string) => `<div class="glyph ${page}" aria-hidden="true"><
 
 const rows = [0, 1, 2].map((i) => i * 58);
 const latent = `<svg class="dia" viewBox="0 0 440 164" aria-hidden="true">${rows.map((y, i) => path("m in1", bar(0, y, [150, 118, 136][i]!, 48))).join("")}${path("mid1", bar(162, 0, 22, 164))}${rows.map((y) => path("mid1", half(190, y, 48, 6))).join("")}${rows.map((y, i) => path("out1", bar(226, y, [214, 160, 190][i]!, 48))).join("")}</svg>`;
-const swap = `<svg class="dia" viewBox="0 0 440 164" aria-hidden="true">${path("", bar(0, 0, 22, 164))}${rows.map((y, i) => path(i === 1 ? "old2" : "", half(28, y, 48, 6)) + path("", bar(64, y, [330, 270, 300][i]!, 48))).join("")}${path("v new2", half(28, 58, 48, 6))}${path("v txt2", bar(64, 58, 270, 48))}</svg>`;
+const swap = `<svg class="dia" viewBox="0 0 440 164" aria-hidden="true">${path("m", bar(0, 0, 22, 164))}${rows.map((y, i) => path(i === 1 ? "m old2" : "m", half(28, y, 48, 6)) + path("m", bar(64, y, [330, 270, 300][i]!, 48))).join("")}${path("new2", half(28, 58, 48, 6))}${path("txt2", bar(64, 58, 270, 48))}</svg>`;
 
 const chart = (title: [string, string], unit: string, k: number, items: [string, number][], key: number) =>
   `<table class="bars see"${k ? ` style="--k:${k}"` : ""}><thead hidden><tr><th scope="col">${title[0]}</th><th scope="col">${title[1]}</th></tr></thead><tbody>${items.map(([n, v], i) => `<tr${i === key ? ' class="key"' : ""}><th scope="row">${n}</th><td><div class="val"><i style="--v:${v}"></i><span>${v}${unit}</span></div></td></tr>`).join("")}</tbody></table>`;

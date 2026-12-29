@@ -75,7 +75,7 @@ ${p.body.trim()}
 
 writeFileSync(root + "404.html", `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found | Bubbl Labs</title><meta name="robots" content="noindex">
-<style>@font-face{font-family:Metropolis;src:url(/assets/metropolis-600.woff2) format("woff2");font-weight:600}body{margin:0;min-height:100vh;display:grid;align-content:center;padding:8vw;background:#000;color:#fff;font:1.1rem/1.6 system-ui,sans-serif}svg{height:120px;margin-bottom:48px}h1{font:600 clamp(2.4rem,6vw,4.6rem)/1 Metropolis,sans-serif;letter-spacing:-.05em;margin:0 0 .5em}a{color:#a18cff}</style></head>
+<style>@font-face{font-family:Metropolis;src:url(/assets/metropolis-600.woff2) format("woff2");font-weight:600}body{margin:0;min-height:100vh;display:grid;align-content:center;padding:8vw;background:#0a0a0f;color:#fff;font:1.1rem/1.6 system-ui,sans-serif}svg{height:120px;margin-bottom:48px}h1{font:600 clamp(2.4rem,6vw,4.6rem)/1 Metropolis,sans-serif;letter-spacing:-.05em;margin:0 0 .5em}a{color:#fff}</style></head>
 <body><main><svg viewBox="0 0 51 48" fill="currentColor" aria-hidden="true"><path d="${MARK.left}${MARK.bowl}${MARK.right}"/></svg><h1>This page doesn&rsquo;t exist</h1><p>Try the <a href="${site}">home page</a> or our <a href="${site}publications.html">publications</a>.</p></main></body></html>
 `);
 writeFileSync(root + "robots.txt", `User-agent: *\nAllow: /\nSitemap: ${site}sitemap.xml\n`);
