@@ -2,9 +2,13 @@
   "name": "bubbllabs.in",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
   "scripts": {
-    "build": "node src/build.ts",
     "check": "tsc --noEmit",
+    "build": "node src/build.ts",
+    "test": "npm run check && npm run build && node src/verify.ts",
     "preview": "python3 -m http.server 8000"
   },
   "devDependencies": {
