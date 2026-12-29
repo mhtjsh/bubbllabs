@@ -1,6 +1,7 @@
 // Everything that runs in the browser.
 import { editTable } from "./edit.ts";
 import { hero } from "./hero.ts";
+import { sections } from "./sections.ts";
 import { settle, still, tween, wait } from "./shapes.ts";
 
 const root = document.documentElement;
@@ -92,4 +93,5 @@ document.querySelector<HTMLFormElement>("#write")?.addEventListener("submit", (e
 });
 
 hero();
+sections();
 void editTable();
