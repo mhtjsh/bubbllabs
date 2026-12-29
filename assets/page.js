@@ -1,3 +1,12 @@
+// Light and dark switch. Dark is the default; the choice is remembered.
+const root = document.documentElement;
+document.querySelector(".theme").addEventListener("click", (e) => {
+  const light = root.dataset.theme !== "light";
+  if (light) root.dataset.theme = "light"; else delete root.dataset.theme;
+  try { localStorage.setItem("theme", light ? "light" : "dark"); } catch {}
+  e.currentTarget.setAttribute("aria-label", light ? "Switch to dark mode" : "Switch to light mode");
+});
+
 // Copy buttons and the contact form. The site has no server, so the form
 // opens a ready-written message in the visitor's own email app.
 document.querySelectorAll("[data-copy]").forEach((b) => {

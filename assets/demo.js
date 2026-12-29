@@ -1,4 +1,4 @@
-// Figure 2 on the research page. Shows recorded outputs of the released DiSC
+// The edit table on the research page. Shows recorded outputs of the released DiSC
 // model (demo-data.json): for each step, all 23 values were run in advance.
 (async () => {
   const rows = [...document.querySelectorAll("#edit tbody tr")];
