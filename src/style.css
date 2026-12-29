@@ -197,10 +197,20 @@ h2:hover>.ref,.ref:focus-visible{opacity:1}
 .ref.copied{opacity:1;right:auto;left:0;top:-1.7rem;width:auto;height:auto;border-radius:0;background:none;color:var(--muted);font-size:1rem;letter-spacing:-.01em;text-decoration:none}
 .ref.copied::after{content:"Link copied"}
 @media (hover:none){.ref{opacity:.6;right:calc(100% + .12em);width:.22em;height:.44em;top:.3em}}
-.index{display:flex;flex-wrap:wrap;gap:4px;padding-bottom:clamp(44px,5vw,72px)}
-.index a{background:var(--panel);color:var(--text);text-decoration:none;font-weight:600;font-size:.96rem;letter-spacing:-.02em;border-radius:var(--d);padding:12px 24px 11px 14px;transition:padding .45s var(--settle),background .2s,color .2s}
-.index a:hover,.index a[aria-current]{background:var(--text);color:var(--bg)}
-.index a:hover{padding-right:36px}
+/* one line of sections, in the manner of the main menu; it stays under the header */
+.index{background:var(--bg);z-index:9}
+.index .wrap{display:flex;justify-content:space-between;gap:22px;overflow-x:auto;scrollbar-width:none}
+.index .wrap::-webkit-scrollbar{display:none}
+.index a{flex:none;position:relative;display:flex;align-items:center;height:60px;color:var(--muted);text-decoration:none;font-weight:600;font-size:1rem;letter-spacing:-.02em;transition:color .2s}
+.index a::before{content:"";position:absolute;right:calc(100% + 7px);width:9px;height:14px;background:currentColor;border-radius:var(--d);transform:scaleX(0);transform-origin:0 50%;transition:transform .4s var(--settle)}
+.index a:hover,.index a[aria-current]{color:var(--text)}
+.index a[aria-current]::before{transform:none}
+.index :focus-visible{outline-offset:-3px}
+@media (min-width:921px){
+  .index{position:sticky;top:88px}
+  html:has(.index){scroll-padding-top:146px}
+  .index~.band .area>div:first-child{top:180px}
+}
 
 /* a plan written out */
 .plan{display:grid;grid-template-columns:22px minmax(0,1fr);gap:0 20px}

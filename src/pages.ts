@@ -178,21 +178,21 @@ export const pages: Page[] = [
     ${glyph("research")}
   </div>
 </section>
-<nav class="wrap index" aria-label="On this page"><a href="#idea">The idea</a><a href="#parts">A plan plus a writer</a><a href="#good-plan">A good plan</a><a href="#steps">Where to cut</a><a href="#change">Change one decision</a><a href="#two-questions">Two questions</a><a href="#size">How big</a><a href="#next">What&rsquo;s next</a><a href="#rewards">Rewards</a><a href="#terms">Words we use</a></nav>
+<nav class="index" aria-label="On this page"><div class="wrap"><a href="#idea">Idea</a><a href="#architecture">Architecture</a><a href="#principles">Principles</a><a href="#structure">Structure</a><a href="#editing">Editing</a><a href="#evaluation">Evaluation</a><a href="#compression">Compression</a><a href="#directions">Directions</a><a href="#rewards">Rewards</a><a href="#glossary">Glossary</a></div></nav>
 <section class="band part" id="idea">
   <div class="wrap"><div class="area">
-    <div>${head("idea", "People Plan Before They Speak")}<p class="tag">Meaning first, then the sentence.</p></div>
+    <div>${head("idea", "Idea")}<p class="tag">Meaning first, then the sentence.</p></div>
     <div class="prose">
       <p>When someone asks you a question, you settle what you mean before you pick the words. You could say the same thing five ways, and it would still be the same answer.</p>
       <p>Most language models work in one stream. They write a small piece of a word, then the next, and each piece has to follow from the ones before it. What to say and how to say it are decided together.</p>
-      <p>We study models that take the two apart. They decide the content first, as a plan, and then write every part of the text from it. Researchers call them <a href="#terms">concept models</a>.</p>
+      <p>We study models that take the two apart. They decide the content first, as a plan, and then write every part of the text from it. Researchers call them <a href="#glossary">concept models</a>.</p>
       <figure class="fig">${compare}<figcaption>Top: one piece at a time. Bottom: a plan first, then every line together.</figcaption></figure>
     </div>
   </div></div>
 </section>
-<section class="band part" id="parts">
+<section class="band part" id="architecture">
   <div class="wrap"><div class="area">
-    <div>${head("parts", "A Plan Plus a Writer")}<p class="tag">Three parts, each with one job.</p></div>
+    <div>${head("architecture", "Architecture")}<p class="tag">Three parts, each with one job.</p></div>
     <div class="prose">
       <div class="parts">
         <div>${planner}<h3>Planner</h3><p>Reads the question and makes the plan.</p></div>
@@ -203,9 +203,9 @@ export const pages: Page[] = [
     </div>
   </div></div>
 </section>
-<section class="band part" id="good-plan">
+<section class="band part" id="principles">
   <div class="wrap"><div class="area">
-    <div>${head("good-plan", "What Makes a Good Plan")}<p class="tag">Enough, free, and possible to find.</p></div>
+    <div>${head("principles", "Principles")}<p class="tag">What a good plan has to do.</p></div>
     <div class="prose">
       <p>A plan should hold what the answer needs and leave the wording to the writer. Here is the difference between a plan and a copy.</p>
       <figure class="fig versus">
@@ -220,9 +220,9 @@ export const pages: Page[] = [
     </div>
   </div></div>
 </section>
-<section class="band part" id="steps">
+<section class="band part" id="structure">
   <div class="wrap"><div class="area">
-    <div>${head("steps", "Cut the Plan Where the Meaning Is")}<p class="tag">One entry for each step.</p></div>
+    <div>${head("structure", "Structure")}<p class="tag">A plan that follows the meaning.</p></div>
     <div class="prose">
       <p>Think of how you remember yesterday. You keep the gist of the day and a few details for each event. You don&rsquo;t keep a recording cut into ten-minute blocks.</p>
       <figure class="fig">${plan("Yesterday: a long day that ended well", ["Morning meetings, and one ran over", "Lunch on the steps in the sun", "Dinner with an old friend"])}<figcaption>The gist, and one trace for each event. This picture shaped our design. It is not evidence for it.</figcaption></figure>
@@ -235,9 +235,9 @@ export const pages: Page[] = [
     </div>
   </div></div>
 </section>
-<section class="band part" id="change">
+<section class="band part" id="editing">
   <div class="wrap"><div class="area">
-    <div>${head("change", "Change One Decision")}<p class="tag">Try it on a real answer from our model.</p></div>
+    <div>${head("editing", "Editing")}<p class="tag">Change one decision in a real answer.</p></div>
     <div class="prose">
       <p>Here is a maths solution with three steps. Under each step is its code, eight numbers that hold what the step says. Change a value, and see which numbers and which words move.</p>
       <figure class="fig">
@@ -255,9 +255,9 @@ ${[0, 1, 2].map(row).join("\n")}
     </div>
   </div></div>
 </section>
-<section class="band part" id="two-questions">
+<section class="band part" id="evaluation">
   <div class="wrap"><div class="area">
-    <div>${head("two-questions", "Ask Two Questions")}<p class="tag">Is the plan good? Can the model find it?</p></div>
+    <div>${head("evaluation", "Evaluation")}<p class="tag">Is the plan good? Can the model find it?</p></div>
     <div class="prose">
       <p>Models like these are usually judged by the final text. One score for both parts can&rsquo;t say which part to fix. So we test twice: once with the right plan handed to the writer, and once with the plan the model makes for itself.</p>
       <figure class="fig">
@@ -270,9 +270,9 @@ ${[0, 1, 2].map(row).join("\n")}
     </div>
   </div></div>
 </section>
-<section class="band part" id="size">
+<section class="band part" id="compression">
   <div class="wrap"><div class="area">
-    <div>${head("size", "How Big Should a Plan Be?")}<p class="tag">As small as it can be, and no smaller.</p></div>
+    <div>${head("compression", "Compression")}<p class="tag">As small as it can be, and no smaller.</p></div>
     <div class="prose">
       <p>Every bit of a plan is something the planner has to get right. If two plans do the same job, the smaller one is the easier one to find. So we measured how much each kind of plan has to store before the writer does equally well.</p>
       <figure class="fig">
@@ -284,9 +284,9 @@ ${[0, 1, 2].map(row).join("\n")}
     </div>
   </div></div>
 </section>
-<section class="band part" id="next">
+<section class="band part" id="directions">
   <div class="wrap"><div class="area">
-    <div>${head("next", "What We Are Building Next")}<p class="tag">Better planners, smaller plans.</p></div>
+    <div>${head("directions", "Directions")}<p class="tag">Better planners, smaller plans.</p></div>
     <div class="prose">
       <p><b>Planners that work things out.</b> Planning a maths solution means solving it. Our planner writes its plan in a few quick rounds, which leaves little room to think. We want one that can reason its way to each decision.</p>
       <p><b>Plans trained to be small.</b> Our first attempt squeezed out the numbers the answer needed. The next one has to protect them.</p>
@@ -297,16 +297,16 @@ ${[0, 1, 2].map(row).join("\n")}
 </section>
 <section class="band part" id="rewards">
   <div class="wrap"><div class="area">
-    <div>${head("rewards", "Learning Without an Answer Key")}<p class="tag">Can good reasoning be its own reward?</p></div>
+    <div>${head("rewards", "Rewards")}<p class="tag">Can good reasoning be its own reward?</p></div>
     <div class="prose">
       <p>Models are often trained by checking whether the final answer was right. Many real questions have no answer key. We ask whether the reasoning itself can be a signal: trying a new path, organising the evidence, or noticing a mistake and correcting it.</p>
       <p>This is an early idea with no results yet. <a href="https://mhtjsh.github.io/implicit-rewards/">The technical report</a> sets out the experiments that would confirm it or rule it out.</p>
     </div>
   </div></div>
 </section>
-<section class="band part" id="terms">
+<section class="band part" id="glossary">
   <div class="wrap"><div class="area">
-    <div>${head("terms", "Words We Use")}<p class="tag">For when you read the papers.</p></div>
+    <div>${head("glossary", "Glossary")}<p class="tag">The terms used in our papers.</p></div>
     <div class="prose">
       <dl class="facts terms">
         <dt>Concept model</dt><dd>A model that makes a plan first and then writes the text from it.</dd>

@@ -5,8 +5,15 @@ export function sections(): void {
   if (!marks.length) return;
   const index = [...document.querySelectorAll<HTMLAnchorElement>(".index a")];
 
-  const show = (id: string) => index.forEach((a) =>
-    a.hash === `#${id}` ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
+  const show = (id: string) => index.forEach((a) => {
+    const on = a.hash === `#${id}`;
+    if (on) a.setAttribute("aria-current", "true");
+    else a.removeAttribute("aria-current");
+    // on a phone the line is wider than the screen, so bring the current one into view
+    const row = a.parentElement!;
+    if (on && row.scrollWidth > row.clientWidth)
+      row.scrollTo({ left: a.offsetLeft - row.offsetLeft - (row.clientWidth - a.offsetWidth) / 2, behavior: "smooth" });
+  });
 
   let settled = 0;
   let current = location.hash.slice(1);
