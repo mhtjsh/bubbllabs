@@ -76,7 +76,7 @@ export const pages: Page[] = [
 </section>
 <section class="band">
   <div class="wrap">
-    <h2 class="name see"><span class="sweep">Research focus</span></h2>
+    <h2 class="name see"><span class="sweep">Research Focus</span></h2>
     <div class="pair">
       <div class="tile">${latent}<h3>Latent Concept Models</h3><p>We study systems that first write a compact plan fixing what an answer will say, then decode it into text. We measure the plan and the generator separately, and ask how many bits a plan truly needs.</p></div>
       <div class="tile">${swap}<h3>Concept Combination &amp; Editability</h3><p>Changing one symbol should rewrite only the concept it describes. We develop Discrete Step Codes (DiSC), with one gist code per answer and one trace code per step, to make edits precise and measurable.</p></div>
@@ -93,7 +93,7 @@ export const pages: Page[] = [
 </section>
 <section class="band">
   <div class="wrap">
-    <h2 class="name see"><span class="sweep">Featured work</span></h2>
+    <h2 class="name see"><span class="sweep">Featured Work</span></h2>
     <div class="works">
       <article class="work">
         <p class="id"><b>arXiv:2612.34680</b>December 2026</p>

@@ -4,7 +4,7 @@
 :root{ /* dark, the default */
   color-scheme:dark;
   --bg:#000; --panel:#131315; --rule:#2b2b30; --text:#fff; --muted:#a3a3ad; --mid:#77777f;
-  --violet:#7a58ff; --violet-text:#a18cff; --on-violet:#fff;
+  --violet:#7956ff; --violet-text:#a18cff; --on-violet:#fff;
   --sans:Metropolis,"Helvetica Neue",Arial,sans-serif; --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
   --settle:cubic-bezier(.16,1,.3,1); --swing:cubic-bezier(.76,0,.24,1);
   --d:0 999px 999px 0; /* the half disc, as a corner radius */
