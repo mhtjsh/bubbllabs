@@ -10,8 +10,10 @@ The website of Bubbl Labs. Plain HTML, CSS and JavaScript, with nothing to insta
 | `research.html`, `publications.html`, `team.html`, `contact.html` | The other pages |
 | `404.html` | Shown for a wrong address |
 | `assets/style.css` | All colours, type and layout |
-| `assets/demo.js`, `assets/demo-data.json` | The editable figure on the research page and its recorded model outputs |
-| `assets/page.js` | Copy buttons and the contact form |
+| `assets/demo.js`, `assets/demo-data.json` | The edit table on the research page and its recorded model outputs |
+| `assets/lattice.js` | The animated lattice on the home page |
+| `assets/page.js` | Light and dark switch, copy buttons and the contact form |
+| `CNAME` | Tells GitHub Pages to use bubbllabs.in. Do not delete it |
 
 The menu and footer are repeated in each page, so change them in all five.
 
@@ -26,4 +28,4 @@ git push                         # live in a minute or two
 
 ## Credits
 
-The editable figure uses outputs recorded for [Plans, Not Positions](https://mhtjsh.github.io/plans-not-positions/). The fonts are Source Serif 4 and Source Sans 3; their licences are in `assets/font-licenses.txt`.
+The edit table uses outputs recorded for [Plans, Not Positions](https://mhtjsh.github.io/plans-not-positions/). The fonts are Space Grotesk, Inter and JetBrains Mono; their licences are in `assets/font-licenses.txt`.
