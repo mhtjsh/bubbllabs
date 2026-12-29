@@ -36,7 +36,9 @@ a:hover{text-decoration-thickness:2px}
 /* header */
 .top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 32px;padding-block:22px}
 .top .home{color:var(--ink);display:block}
-.logo{display:block;height:34px;width:auto}
+.logo{display:block;height:32px;width:auto}
+.logo .spot{fill:var(--violet)}
+.foot .logo .spot{fill:var(--gold)}
 .top nav{display:flex;flex-wrap:wrap;gap:4px clamp(16px,2.4vw,34px);font:500 1.05rem var(--sans)}
 .top nav a{color:var(--ink);text-decoration:none;padding-block:6px;border-bottom:2px solid transparent}
 .top nav a:hover{border-color:var(--line)}
@@ -92,6 +94,13 @@ pre{margin-top:12px;background:var(--sheet);padding:18px 20px;overflow-x:auto;fo
 .btn.quiet:hover{background:var(--ink);color:#fff}
 .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px;align-items:center}
 
+.codes{background:var(--sheet);padding:clamp(20px,2.6vw,36px);margin-inline:0;margin-bottom:0}
+.codes div{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:4px 18px;align-items:center;padding-block:12px}
+.codes div+div{border-top:1px solid var(--line)}
+.codes b{font:600 1.05rem var(--sans)}
+.codes .code{height:auto;flex-wrap:wrap;grid-column:auto;grid-row:auto}
+.codes figcaption{color:var(--soft);font-size:1rem;line-height:1.5;padding-top:14px;border-top:1px solid var(--line)}
+
 /* table */
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%;max-width:640px;font-variant-numeric:tabular-nums}
@@ -127,5 +136,6 @@ textarea{min-height:170px;resize:vertical}
   .set output{min-width:1.7em}
   .written{grid-column:1/-1;grid-row:2}
 }
+@media (max-width:560px){.codes div{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:400px){.code i{width:18px}.code i::before{width:calc(6px + var(--v)*11px)}}
 @media (prefers-reduced-motion:reduce){*,*::before{transition:none!important}}

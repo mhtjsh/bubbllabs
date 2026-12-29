@@ -18,7 +18,7 @@
       li.querySelector("output").textContent = edited ? value : d.values[i];
       const cut = text.match(/^(.*?)(\d+)\.$/);
       const span = li.querySelector(".written span");
-      span.textContent = cut ? cut[1].replace(/ $/, "\u00a0") : text;
+      span.textContent = cut ? cut[1].replace(/ = $/, "\u00a0=\u00a0") : text;
       if (cut) {
         const b = document.createElement("b");
         b.textContent = cut[2];
