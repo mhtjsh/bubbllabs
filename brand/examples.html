@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Bubbl Labs brand examples</title>
+<link rel="icon" href="bubbl-labs-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<style>
+body{margin:0}
+.side{background:var(--bg);color:var(--ink);padding:clamp(24px,6vw,96px)}
+.side>*{max-width:1080px}
+h1,h2,h3,p{margin:0}
+h2{margin:var(--space-xl) 0 var(--space-m);padding-top:var(--space-m);border-top:3px solid var(--ink)}
+h3{margin-bottom:var(--space-s)}
+p{color:var(--muted)}
+.logo{display:block;height:96px;width:auto}
+.logos{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-l)}
+.logos .wide{height:40px}.logos .mark{height:64px}.logos .icon{height:80px}
+.swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:var(--gap-pieces)}
+.swatches i{display:block;height:88px;margin-bottom:10px;box-shadow:inset 0 0 0 1px var(--rule)}
+.swatches b{color:var(--ink)}
+.type>*{margin-bottom:var(--space-m);overflow-wrap:anywhere}
+.row{display:flex;flex-wrap:wrap;gap:var(--gap-pieces)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:var(--gap-pieces)}
+.two .bl-tile:last-child{border-radius:0 110px 110px 0;padding-right:80px}
+.two.wide{gap:var(--space-m)}
+.type-figure{margin-bottom:14px;color:var(--ink)}
+.two .type-small{margin-top:var(--space-s)}
+.plan{display:block;width:100%;max-width:520px}.plan .i{fill:var(--ink)}.plan .m{fill:var(--mid)}
+@media(max-width:640px){.type-display{font-size:46px}.logos{gap:var(--space-m)}}
+</style>
+</head>
+<body>
+<template id="kit">
+  <img class="logo" alt="Bubbl Labs" data-logo="logo">
+  <h2 class="type-heading">Logo</h2>
+  <div class="logos"><img class="wide" alt="Wide logo" data-logo="logo-wide"><img class="mark" alt="Mark" data-logo="mark"><img class="icon" alt="Icon" src="bubbl-labs-icon.svg"></div>
+  <h2 class="type-heading">Colour</h2>
+  <div class="swatches"></div>
+  <h2 class="type-heading">Type</h2>
+  <div class="type"><p class="type-display" style="color:var(--ink)">First the Idea, Then the Words.</p><p class="type-title" style="color:var(--ink)">Metropolis, in two weights</p><p class="type-lead">Lead text sits under a headline and says the idea in words anyone can follow.</p><p class="type-body">Body text is for running copy, up to about 66 characters a line.</p></div>
+  <h2 class="type-heading">Button</h2>
+  <div class="row"><button class="bl-btn" type="button">Main action</button><button class="bl-btn quiet" type="button">Quiet action</button></div>
+  <h2 class="type-heading">Tile</h2>
+  <div class="two"><div class="bl-tile"><h3 class="type-title">Square</h3><p class="type-body">The first tile is a bar.</p></div><div class="bl-tile"><h3 class="type-title">Rounded</h3><p class="type-body">The second one is a half disc.</p></div></div>
+  <h2 class="type-heading">Key number</h2>
+  <div class="two wide"><div><p class="type-figure">47.9%</p><div class="bl-gauge"><i style="width:47.9%"></i></div><p class="type-small">of maths solutions rebuilt when plans follow the steps</p></div><div><p class="type-figure">17.2%</p><div class="bl-gauge"><i style="width:17.2%"></i></div><p class="type-small">when plans are cut at fixed lengths</p></div></div>
+  <h2 class="type-heading">Plan figure</h2>
+  <svg class="plan" viewBox="0 0 440 164" role="img" aria-label="Three decisions, one changed, beside the words that follow from them"><path class="m" d="M0 0h22v164h-22z"/><path class="m" d="M28 0h6a24 24 0 0 1 0 48h-6zM64 0h330v48h-330z"/><path class="i" d="M28 58h6a24 24 0 0 1 0 48h-6zM64 58h270v48h-270z"/><path class="m" d="M28 116h6a24 24 0 0 1 0 48h-6zM64 116h300v48h-300z"/></svg>
+</template>
+<section class="side" data-theme="dark" aria-label="Dark"></section>
+<section class="side" data-theme="light" aria-label="Light"></section>
+<script>
+for (const side of document.querySelectorAll(".side")) {
+  side.append(document.querySelector("#kit").content.cloneNode(true));
+  const ink = side.dataset.theme === "dark" ? "white" : "black";
+  side.querySelectorAll("[data-logo]").forEach((i) => (i.src = `bubbl-labs-${i.dataset.logo}-${ink}.svg`));
+  side.querySelector(".swatches").innerHTML = ["bg", "ink", "panel", "muted", "mid", "soft", "rule"].map((n) =>
+    `<p class="type-small"><i style="background:var(--${n})"></i><b>${n}</b><br>${getComputedStyle(side).getPropertyValue("--" + n)}</p>`).join("");
+}
+</script>
+</body>
+</html>
