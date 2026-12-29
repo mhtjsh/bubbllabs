@@ -1,5 +1,6 @@
 // Writes the finished site into the repository root: `npm run build`.
 import { build, transform } from "esbuild";
+import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 import { NAV, pages } from "./pages.ts";
 import { MARK } from "./shapes.ts";
@@ -11,6 +12,11 @@ await build({
   entryPoints: [root + "src/site.ts"], outfile: root + "assets/site.js",
   bundle: true, minify: true, format: "esm", target: "es2022",
 });
+
+// The script's address changes with its content, so a page never runs an old cached one.
+const version = (file: string) => createHash("sha256").update(readFileSync(root + file)).digest("hex").slice(0, 8);
+const script = `assets/site.js?v=${version("assets/site.js")}`;
+const share = `assets/share.png?v=${version("assets/share.png")}`;
 
 const wordmark = read("assets/logo.svg").match(/ d="([^"]+)"/)![1]!.replace(MARK.left, "").replace(MARK.bowl, "").replace(MARK.right, "");
 const logo = `<svg class="logo" viewBox="0 0 135 48" width="118" height="42" role="img" aria-label="Bubbl Labs" fill="currentColor"><path class="l1" d="${MARK.left}"/><path class="l2" d="${MARK.bowl}"/><path class="l3" d="${MARK.right}"/><path d="${wordmark}"/></svg>`;
@@ -32,14 +38,14 @@ for (const p of pages) {
 <meta property="og:description" content="${p.about}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="${site}assets/share.png">
+<meta property="og:image" content="${site}${share}">
 <meta name="twitter:card" content="summary_large_image">
 <script>(r=>{r.classList.add("js");try{if(localStorage.getItem("theme")==="light")r.dataset.theme="light"}catch(e){}addEventListener("pagereveal",e=>{if(e.viewTransition){r.classList.add("arrived");document.querySelector(".glyph")?.classList.add("set")}})})(document.documentElement)</script>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/metropolis-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/metropolis-400.woff2" as="font" type="font/woff2" crossorigin>
 <style>${css}</style>
-<script type="module" src="assets/site.js"></script>
+<script type="module" src="${script}"></script>
 <script type="speculationrules">{"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>${p.head ?? ""}
 </head>
 <body>

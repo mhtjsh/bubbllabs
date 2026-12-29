@@ -33,6 +33,7 @@ export function hero(): void {
   let paused = false;
   let seen = true;
   let quietUntil = 0;
+  let asked = false;
 
   // o = 0 is exactly the logo mark at ten times its size; o = 1 is the plan.
   function shape(o: number): void {
@@ -139,7 +140,13 @@ export function hero(): void {
   presses.forEach((b, i) => {
     b.addEventListener("click", () => {
       quietUntil = performance.now() + 14000;
-      if (stage.classList.contains("spoken")) void change(i);
+      if (asked) return;
+      asked = true;
+      void (async () => {
+        while (busy) await wait(80);
+        asked = false;
+        if (stage.classList.contains("spoken")) await change(i);
+      })();
     });
     const lean = (to: number) => () => {
       if (busy || still()) return;
