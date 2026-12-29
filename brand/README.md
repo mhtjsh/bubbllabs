@@ -14,7 +14,7 @@ Use the SVG wherever it is accepted. Use the PNG for slides, documents and socia
 
 ## Rules
 
-- The logo is black or white, never violet or any other colour.
+- The logo is black (`#0A0A0F`) or white (`#FFFFFF`), and never any other colour.
 - Leave clear space on every side of at least the width of one bar of the mark.
 - Smallest sizes: the full logo 24 px or 8 mm high, the mark 16 px or 5 mm high.
 - Do not stretch, outline, tilt, shadow or retype it, and do not change the gaps.
@@ -25,14 +25,17 @@ The mark is 50.7 wide and 48 high: a bar 12 wide, a half disc 31 high, and a sec
 
 ## Colours
 
+The brand is monochrome. There is no accent colour.
+
 | Name | Dark | Light | Use |
 | --- | --- | --- | --- |
-| Background | `#000000` | `#FFFFFF` | Pages |
-| Ink | `#FFFFFF` | `#000000` | Logo, headings, shapes |
-| Panel | `#131315` | `#F3F3F5` | Tiles and figures |
-| Muted | `#A3A3AD` | `#5A5A63` | Body text |
-| Violet | `#7A58FF` | `#5B34F2` | The one thing that changed or was chosen |
-| Violet text | `#A18CFF` | `#5229E6` | Links |
+| Background | `#0A0A0F` | `#FFFFFF` | Pages |
+| Ink | `#FFFFFF` | `#0A0A0F` | Logo, headings, links, shapes |
+| Panel | `#17171C` | `#F2F2F4` | Tiles and figures |
+| Muted | `#A6A6AE` | `#5A5A63` | Body text |
+| Mid | `#6A6A72` | `#A2A2AA` | Shapes that step back. Never text |
+
+To point at one thing, keep it in ink and set everything around it in mid.
 
 ## Type
 
