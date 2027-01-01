@@ -26,6 +26,10 @@ const site = "https://bubbllabs.in/";
 for (const p of pages) {
   const url = site + (p.slug === "index" ? "" : `${p.slug}.html`);
   const nav = NAV.map(([s, t]) => `<a href="${s}.html"${s === p.slug ? ' aria-current="page"' : ""}>${t}</a>`).join("\n      ");
+  const trail = p.slug === "index" ? [] : [{
+    "@type": "BreadcrumbList",
+    itemListElement: [["Bubbl Labs", site], [NAV.find(([s]) => s === p.slug)![1], url]].map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item })),
+  }];
   const html = `<!doctype html>
 <html lang="en">
 <head>
@@ -34,19 +38,28 @@ for (const p of pages) {
 <title>${p.title}</title>
 <meta name="description" content="${p.about}">
 <link rel="canonical" href="${url}">
+<meta name="robots" content="max-image-preview:large">
+<meta property="og:site_name" content="Bubbl Labs">
 <meta property="og:title" content="${p.title}">
 <meta property="og:description" content="${p.about}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${site}${share}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Bubbl Labs. First the idea, then the words.">
 <meta name="twitter:card" content="summary_large_image">
 <script>(r=>{r.classList.add("js");try{if(localStorage.getItem("theme")==="light")r.dataset.theme="light"}catch(e){}addEventListener("pagereveal",e=>{if(e.viewTransition){r.classList.add("arrived");document.querySelector(".glyph")?.classList.add("set")}})})(document.documentElement)</script>
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/metropolis-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/metropolis-400.woff2" as="font" type="font/woff2" crossorigin>
 <style>${css}</style>
 <script type="module" src="${script}"></script>
-<script type="speculationrules">{"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>${p.head ?? ""}
+<script type="speculationrules">{"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
+<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": [...p.data, ...trail] })}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -70,7 +83,7 @@ ${p.body.trim()}
       <li><a href="https://github.com/mhtjsh">GitHub</a></li>
       <li><a href="https://huggingface.co/tbhmohit">Hugging Face</a></li>
     </ul>
-    <p>&copy; 2026 Bubbl Labs, India</p>
+    <p>&copy; 2026 Bubbl Labs, a machine learning research lab in India</p>
   </div>
 </footer>
 </body>
@@ -87,7 +100,7 @@ writeFileSync(root + "404.html", `<!doctype html>
 writeFileSync(root + "robots.txt", `User-agent: *\nAllow: /\nSitemap: ${site}sitemap.xml\n`);
 writeFileSync(root + "sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${pages.map((p) => `  <url><loc>${site}${p.slug === "index" ? "" : `${p.slug}.html`}</loc></url>`).join("\n")}
+${pages.map((p) => `  <url><loc>${site}${p.slug === "index" ? "" : `${p.slug}.html`}</loc><lastmod>${p.updated}</lastmod></url>`).join("\n")}
 </urlset>
 `);
 console.log(`Built ${pages.length} pages.`);

@@ -4,7 +4,7 @@ import { bar, half } from "./shapes.ts";
 import type { Recording } from "./recording.ts";
 import { EXAMPLES, sentence } from "./plans.ts";
 
-export interface Page { slug: string; title: string; about: string; body: string; head?: string }
+export interface Page { slug: string; title: string; about: string; updated: string; body: string; data: object[] }
 export const NAV = [["research", "Research"], ["publications", "Publications"], ["team", "Team"], ["contact", "Contact"]] as const;
 
 const d = JSON.parse(readFileSync(new URL("../assets/demo-data.json", import.meta.url), "utf8")) as Recording;
@@ -77,19 +77,51 @@ const bib = `@misc{joshi2026plans,
   url           = {https://arxiv.org/abs/2612.34680}
 }`;
 
-const organization = `
-<script type="application/ld+json">${JSON.stringify({
-  "@context": "https://schema.org", "@type": "ResearchOrganization", name: "Bubbl Labs", alternateName: "Bubbllabs",
-  url: "https://bubbllabs.in/", logo: "https://bubbllabs.in/assets/logo.svg",
-  founder: { "@type": "Person", name: "Mohit Joshi", url: "https://mhtjsh.github.io/" },
-})}</script>`;
+// What the site tells search engines about itself. Everything here must also be
+// true and visible on the page.
+const SITE = "https://bubbllabs.in/";
+const LAB = `${SITE}#lab`;
+const FOUNDER = `${SITE}team.html#mohit-joshi`;
+const website = {
+  "@type": "WebSite", "@id": `${SITE}#website`, name: "Bubbl Labs", alternateName: ["Bubbllabs", "bubbllabs.in"],
+  url: SITE, inLanguage: "en", publisher: { "@id": LAB },
+};
+const lab = {
+  "@type": "ResearchOrganization", "@id": LAB, name: "Bubbl Labs", alternateName: ["Bubbllabs", "BubblLabs"], url: SITE,
+  logo: `${SITE}brand/bubbl-labs-icon.png`, image: `${SITE}assets/share.png`,
+  description: "A machine learning research lab in India. We build language models that plan what to say before they write it.",
+  slogan: "First the idea, then the words", email: "mpjoshi2425@gmail.com",
+  address: { "@type": "PostalAddress", addressCountry: "IN" },
+  founder: { "@id": FOUNDER }, sameAs: ["https://github.com/mhtjsh/bubbllabs"],
+  knowsAbout: ["Language models", "Latent concept models", "Planning in language models", "Diffusion language models", "Reinforcement learning"],
+};
+const founder = {
+  "@type": "Person", "@id": FOUNDER, name: "Mohit Joshi", jobTitle: "Founder and researcher", url: "https://mhtjsh.github.io/",
+  worksFor: { "@id": LAB },
+  sameAs: ["https://mhtjsh.github.io/", "https://github.com/mhtjsh", "https://huggingface.co/tbhmohit", "https://www.linkedin.com/in/mohitjoshi2425/", "https://x.com/mojoshi_"],
+};
+const person = (name: string) => (name === "Mohit Joshi" ? { "@type": "Person", "@id": FOUNDER, name } : { "@type": "Person", name });
+const papers = [
+  {
+    "@type": "ScholarlyArticle", "@id": `${SITE}publications.html#plans-not-positions`,
+    headline: "Plans, Not Positions: Discrete Step Codes as Compact, Editable Text Latents",
+    author: ["Mohit Joshi", "Soumyadeep Nag", "Vasu Sharma", "Amit Sheth"].map(person),
+    datePublished: "2026-12-21", url: "https://arxiv.org/abs/2612.34680", sameAs: "https://mhtjsh.github.io/plans-not-positions/",
+  },
+  {
+    "@type": "Report", "@id": `${SITE}publications.html#implicit-rewards`,
+    headline: "Domain-Agnostic Implicit Rewards in Generative Models", author: [person("Mohit Joshi")],
+    datePublished: "2026-05-30", url: "https://mhtjsh.github.io/implicit-rewards/",
+  },
+];
 
 export const pages: Page[] = [
 {
   slug: "index",
-  title: "Bubbl Labs | First the idea, then the words",
+  updated: "2027-01-01",
+  title: "Bubbl Labs | Machine Learning Research Lab in India",
   about: "Bubbl Labs is a machine learning research lab in India. We build language models that decide what to say first, as a plan, and then find the words.",
-  head: organization,
+  data: [website, lab, founder],
   body: `
 <section class="hero">
   <div class="wrap">
@@ -166,8 +198,10 @@ export const pages: Page[] = [
 },
 {
   slug: "research",
-  title: "Research | Bubbl Labs",
+  updated: "2027-01-01",
+  title: "Research: Language Models That Plan | Bubbl Labs",
   about: "How Bubbl Labs teaches language models to plan: what a plan is, what makes a good one, how we test it, and what we are building next. Written for anyone.",
+  data: [lab, founder],
   body: `
 <section class="sub">
   <div class="wrap">
@@ -332,8 +366,10 @@ ${[0, 1, 2].map(row).join("\n")}
 },
 {
   slug: "publications",
-  title: "Publications | Bubbl Labs",
+  updated: "2027-01-01",
+  title: "Publications and Papers | Bubbl Labs",
   about: "Papers and technical reports from Bubbl Labs, including Plans, Not Positions: Discrete Step Codes as Compact, Editable Text Latents.",
+  data: [lab, founder, ...papers],
   body: `
 <section class="sub">
   <div class="wrap">
@@ -381,8 +417,10 @@ ${[0, 1, 2].map(row).join("\n")}
 },
 {
   slug: "team",
-  title: "Team | Bubbl Labs",
-  about: "Bubbl Labs was founded by Mohit Joshi, a machine learning researcher working on latent concept models and diffusion language models.",
+  updated: "2027-01-01",
+  title: "Team: Mohit Joshi, Founder | Bubbl Labs",
+  about: "Bubbl Labs is a machine learning research lab in India, founded by Mohit Joshi. Who we are, what we study, and the people behind the work.",
+  data: [lab, founder],
   body: `
 <section class="sub">
   <div class="wrap">
@@ -392,6 +430,15 @@ ${[0, 1, 2].map(row).join("\n")}
     </div>
     ${glyph("team")}
   </div>
+</section>
+<section class="band part" id="about">
+  <div class="wrap"><div class="area">
+    <div>${head("about", "About the Lab")}<p class="tag">What Bubbl Labs is</p></div>
+    <div class="prose">
+      <p>Bubbl Labs is a machine learning research lab in India, founded by Mohit Joshi. We study language models that decide what to say, as a plan, before they write it.</p>
+      <p>The name is two words, and Bubbl has no &ldquo;e&rdquo;. You may also see it written as one word, Bubbllabs, as in our address, bubbllabs.in.</p>
+    </div>
+  </div></div>
 </section>
 <section class="band part" id="mohit-joshi">
   <div class="wrap"><div class="area">
@@ -410,8 +457,10 @@ ${[0, 1, 2].map(row).join("\n")}
 },
 {
   slug: "contact",
+  updated: "2027-01-01",
   title: "Contact | Bubbl Labs",
   about: "Get in touch with Bubbl Labs about research collaboration or questions on our papers.",
+  data: [lab, founder],
   body: `
 <section class="sub">
   <div class="wrap">

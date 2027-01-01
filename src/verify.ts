@@ -9,7 +9,7 @@ const expect = (ok: boolean, message: string) => { if (!ok) wrong.push(message);
 
 // The domain, and the files the pages load from scripts.
 expect(existsSync(root + "CNAME") && read("CNAME").trim() === "bubbllabs.in", "CNAME must contain only bubbllabs.in, or the site leaves its domain");
-for (const f of ["assets/demo-data.json", "assets/share.png", "robots.txt", "sitemap.xml", "404.html", ".gitignore"])
+for (const f of ["assets/demo-data.json", "assets/share.png", "favicon.ico", "assets/icon-192.png", "assets/apple-touch-icon.png", "_config.yml", "robots.txt", "sitemap.xml", "404.html", ".gitignore"])
   expect(existsSync(root + f), `${f} is missing`);
 
 // Every page has what it needs, and every link inside the site leads somewhere.
@@ -22,6 +22,9 @@ for (const [name, text] of html) {
   for (const id of new Set(seen)) expect(seen.filter((x) => x === id).length === 1, `${name}: id "${id}" is used more than once`);
   if (!name.startsWith("brand/")) {
     expect((text.match(/<h1[ >]/g) ?? []).length === 1, `${name}: needs exactly one h1`);
+    const { length } = text.match(/<title>([^<]*)/)?.[1] ?? "";
+    expect(length <= 60, `${name}: the title is ${length} characters, and search results cut it after about 60`);
+    expect(text.includes("Bubbl Labs</title>") || text.includes("<title>Bubbl Labs"), `${name}: the title must start or end with Bubbl Labs`);
     expect(/<title>[^<]+<\/title>/.test(text) && /<meta name="description" content="[^"]+"/.test(text), `${name}: needs a title and a description`);
   }
   for (const [, link] of text.matchAll(/\s(?:href|src)="([^"]+)"/g)) {
