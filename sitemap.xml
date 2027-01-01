@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://bubbllabs.in/</loc></url>
-  <url><loc>https://bubbllabs.in/research.html</loc></url>
-  <url><loc>https://bubbllabs.in/publications.html</loc></url>
-  <url><loc>https://bubbllabs.in/team.html</loc></url>
-  <url><loc>https://bubbllabs.in/contact.html</loc></url>
+  <url><loc>https://bubbllabs.in/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://bubbllabs.in/research.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://bubbllabs.in/publications.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://bubbllabs.in/team.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://bubbllabs.in/contact.html</loc><lastmod>2027-01-01</lastmod></url>
 </urlset>

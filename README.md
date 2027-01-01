@@ -48,6 +48,7 @@ GitHub Pages serves the root of the `Primary` branch. There is no server and not
 | A | `@` | `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` | GitHub Pages |
 | CNAME | `www` | `mhtjsh.github.io` | Sends www to the site |
 | TXT | `_github-pages-challenge-mhtjsh` | A code from GitHub | Stops anyone else using the domain on GitHub Pages |
+| TXT | `@` | `google-site-verification=-CwTMboHJGhmt88UEYhgh6tc8NM8YZUU0eCHUWJ4l0Q` | Proves to Google Search Console that the domain is ours |
 | CAA | `@` | `0 issue "letsencrypt.org"` | Only Let's Encrypt, which GitHub uses, may issue certificates |
 | CAA | `@` | `0 issuewild ";"` | Nobody may issue a wildcard certificate |
 | TXT | `@` | `v=spf1 -all` | No server may send email from this domain |
@@ -55,6 +56,12 @@ GitHub Pages serves the root of the `Primary` branch. There is no server and not
 | TXT | `*._domainkey` | `v=DKIM1; p=` | No email signature is valid |
 
 DNSSEC is on. The last three records block all email from bubbllabs.in, so change them first if the lab ever starts using an address on its own domain. Don't connect the domain to GoDaddy's website builder: it replaces these records and takes the site down.
+
+## Search engines
+
+- **Google:** [Search Console](https://search.google.com/search-console) shows which pages are in Google, the searches that led to them, and any problems. Use "URL inspection", then "Request indexing", after an important change.
+- **Bing and others:** tell them a page changed by opening `https://api.indexnow.org/indexnow?url=https://bubbllabs.in/&key=c39bcde772ba50700c9d861b580ef7af` with that page's address. The file `c39bcde772ba50700c9d861b580ef7af.txt` proves the site is ours, so leave it in place.
+- **What the site says about itself** is at the top of `src/pages.ts`: the lab, its founder and its papers, in the format search engines read.
 
 ## If something goes wrong
 

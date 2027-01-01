@@ -31,6 +31,16 @@ To undo a change that is live, run `git revert <commit>`, then `npm test`, then 
 | What `npm test` checks | `src/verify.ts` |
 | Logo files, colours, type and rules | `brand/` |
 
+## Search
+
+- Each page's `title` is up to 60 characters and includes "Bubbl Labs". Its `about` line is one or two plain sentences of up to about 155 characters.
+- Set a page's `updated` date when its content really changes, and not for small fixes. It goes into the sitemap.
+- The structured data at the top of `src/pages.ts` must match what the pages show. A new publication goes into `papers` as well.
+- Write the name as "Bubbl Labs" everywhere. Google is still learning it, so consistency matters.
+- After publishing an important change, open `https://api.indexnow.org/indexnow?url=<page address>&key=c39bcde772ba50700c9d861b580ef7af`.
+- Don't buy links, invent reviews, or add pages or hidden text made only for search engines. Google penalises these.
+- `_config.yml` keeps this file and the source off the website. Add any new notes or internal file to its list.
+
 ## Common jobs
 
 **Add a publication.** Copy an `<article class="work">` block in the `publications` page. Give it its own `id`, the exact title, authors and date from the source, and links that work. Update the `about` line of the page if it should mention the paper, and the "work" section of the home page if it belongs there.
